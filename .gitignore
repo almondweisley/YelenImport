@@ -1,0 +1,17 @@
+# Claude Code files (local only, never push to GitHub)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+
+#Python cache files
+__pycache__/
+*.pyc
+
+#Virtual environment
+venv/
+.venv/
+
+
+#secrets
+.env
+
