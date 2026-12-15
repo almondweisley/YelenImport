@@ -1,6 +1,6 @@
 # YelenImport
 
-Backend API for **YelenImport**, an e-commerce platform for imported products, built with **FastAPI**, **SQLAlchemy** and **PostgreSQL**.
+Backend API for **YelenImport**, an e-commerce platform for imported products, built with **FastAPI** and **MongoDB.**
 
 ## Features
 
@@ -13,12 +13,12 @@ Backend API for **YelenImport**, an e-commerce platform for imported products, b
 
 ## Tech stack
 
-| Layer | Tools |
-|---|---|
-| Framework | FastAPI, Uvicorn |
-| Database | PostgreSQL, SQLAlchemy, psycopg2 |
+| Layer               | Tools                                      |
+| ------------------- | ------------------------------------------ |
+| Framework           | FastAPI, Uvicorn                           |
+| Database            | MongoDB, PyMongo                           |
 | Validation & config | Pydantic, pydantic-settings, python-dotenv |
-| Auth | python-jose (JWT), passlib (bcrypt) |
+| Auth                | python-jose (JWT), passlib (bcrypt)        |
 
 ## Project structure
 
@@ -26,9 +26,8 @@ Backend API for **YelenImport**, an e-commerce platform for imported products, b
 backend/
 ├── app/
 │   ├── core/          # settings and security helpers
-│   ├── db/            # database session and base
+│   ├── db/            # MongoDB connection
 │   ├── dependencies/  # shared FastAPI dependencies
-│   ├── models/        # SQLAlchemy models
 │   ├── routers/       # auth, cart, orders, favourites, users
 │   ├── schemas/       # Pydantic schemas
 │   ├── services/      # business logic
@@ -49,7 +48,7 @@ source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Create a `.env` file in `backend/` with your database URL and JWT secret, then run:
+Copy  `.env.example` to `.env`  in  `backend/` and fill in the values. A MongoDB server must be running. Then run:
 
 ```bash
 uvicorn app.main:app --reload
