@@ -2,8 +2,6 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers import users, auth, products, search, quotes, contact, cart, orders, favourites, how_it_works
 from app.core.config import settings
-from app.db.session import engine
-from app.db.base import Base
 
 
 app = FastAPI(
@@ -20,9 +18,6 @@ app.add_middleware(
     allow_headers = ["*"],
 )
 
-@app.on_event("startup")
-def startup_event():
-    Base.metadata.create_all(bind=engine)
 #include routers
 app.include_router(users.router, prefix = "/users", tags = ["users"])
 app.include_router(auth.router, prefix = "/auth", tags = ["auth"])
