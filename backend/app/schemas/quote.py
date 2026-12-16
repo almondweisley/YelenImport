@@ -1,6 +1,12 @@
 from pydantic import BaseModel
-from datetme import datetime
+from datetime import datetime
 from enum import Enum
+from typing import Optional
+
+class QuoteStatus(str, Enum):
+    pending = "pending"
+    approved = "approved"
+    rejected = "rejected"
 
 #client requests
 class QuoteCreate(BaseModel):
@@ -10,18 +16,11 @@ class QuoteCreate(BaseModel):
 
 #admin aupdates
 class QuoteUpdate(BaseModel):
-    status: Optional[str] = None # pending, approve, rejected
+    status: Optional[QuoteStatus] = None # pending, approve, rejected
     price: Optional[float] = None
 
-
-class QouteStatus(BaseModel):
-    pendind = "pending"
-    approved = "approved"
-    rejected = "rejected"
- 
-
 #What gets returned
-class QouteOut(BaseModel):
+class QuoteOut(BaseModel):
     id: str
     user_id: str
     product_id: str
@@ -30,8 +29,4 @@ class QouteOut(BaseModel):
     message: Optional[str] = None
     price: Optional[float] = None
     created_at: datetime
-
-
-class Config():
-    form_attributes = True
 
