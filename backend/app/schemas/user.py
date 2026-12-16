@@ -12,6 +12,7 @@ class UserOut(BaseModel):
     id: str
     name: str
     email: EmailStr
+    role: str = "customer"
     created_at: datetime
 
 class Token(BaseModel):

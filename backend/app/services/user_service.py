@@ -16,6 +16,7 @@ def create_user(db, data):
     if db.users.find_one({"email": data["email"]}):
         return None
     data["password_hash"] = pwd_context.hash(data.pop("password"))
+    data["role"] = "customer"
     data["created_at"] = datetime.now(timezone.utc)
     db.users.insert_one(data)
     return to_out(data)
