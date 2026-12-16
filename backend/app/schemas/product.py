@@ -1,9 +1,9 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from datetime import datetime
-
+from typing import Optional
 class ProductCreate(BaseModel):
     name: str
-    description: int 
+    description: str
     price: float
     stock: int
     category: str
@@ -25,8 +25,9 @@ class ProductUpdate(BaseModel):
     discount: Optional[float] = None
 
 class ProductOut(BaseModel):
+    id: str
     name: str
-    description: int 
+    description: str
     price: float
     stock: int
     category: str
@@ -36,6 +37,3 @@ class ProductOut(BaseModel):
     discount: Optional[float] = None
     created_at: datetime
     updated_at: datetime
-
-    class Config():
-        form_attributes = True
