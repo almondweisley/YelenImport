@@ -19,3 +19,8 @@ def get_current_user(token: str = Depends(oauth2_scheme), db=Depends(get_db)):
     if user is None:
         raise invalid
     return user
+
+def require_admin(current_user=Depends(get_current_user)):
+    if current_user.get("role") != "admin":
+        raise HTTPException(status_code=403, detail="Admin only")
+    return current_user

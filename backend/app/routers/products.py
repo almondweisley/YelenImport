@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends, HTTPException
+from app.dependencies.auth import require_admin
 
 from app.dependencies.db import get_db
 from app.schemas.product import ProductCreate, ProductOut
@@ -21,6 +22,6 @@ def get_product(product_id: str, db=Depends(get_db)):
     return product
 
 @router.post("/", response_model=ProductOut, status_code=201)
-def create_product(product: ProductCreate, db=Depends(get_db)):
+def create_product(product: ProductCreate, db=Depends(get_db), admin=Depends(require_admin)):
     """Add a new product"""
     return product_service.create_product(db, product.model_dump())
